@@ -8,7 +8,7 @@ import subprocess
 import threading
 from pathlib import Path
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
-from pdf2docx import Converter
+from docx import Document
 import fitz
 import pythoncom
 import win32gui
@@ -25,7 +25,7 @@ from PyQt6.QtGui import (
 )
 
 APP_NAME = "SnarlFileStudio"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.2"
 GITHUB_REPO = "snarlstudio/universal-file-converter"
 API_LATEST_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 

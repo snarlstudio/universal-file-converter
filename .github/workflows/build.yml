@@ -1,0 +1,36 @@
+name: Build SnarlFileStudio Windows EXE
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instal Dependensi Ringan
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller PyQt6 Pillow pdf2docx pymupdf pywin32 opencv-python-headless numpy
+
+      - name: Compile ke SnarlFileStudio.exe
+        run: |
+          pyinstaller --onefile --noconsole --name "SnarlFileStudio" snarl_file_studio.py
+
+      - name: Terbitkan ke GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/SnarlFileStudio.exe
+          generate_release_notes: true

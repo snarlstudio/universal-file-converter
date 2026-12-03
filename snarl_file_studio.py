@@ -25,7 +25,7 @@ from PyQt6.QtGui import (
 )
 
 APP_NAME = "SnarlFileStudio"
-APP_VERSION = "1.0.3"
+APP_VERSION = "1.0.4"
 GITHUB_REPO = "snarlstudio/universal-file-converter"
 API_LATEST_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 
@@ -575,7 +575,6 @@ class RadialConverterWheel(QWidget):
             path.arcTo(outer_rect, start, span)
             path.arcTo(inner_rect, start + span, -span)
             path.closeSubpath()
-
             if is_hovered:
                 painter.setBrush(QColor(255, 64, 145, 200))
                 painter.setPen(QPen(QColor(255, 255, 255, 230), 1.5))
@@ -583,14 +582,12 @@ class RadialConverterWheel(QWidget):
                 painter.setBrush(QColor(255, 255, 255, 80))
                 painter.setPen(QPen(QColor(255, 255, 255, 135), 0.9))
             painter.drawPath(path)
-
             mid_rad = math.radians(sec["start_angle"] + sec["span"] / 2)
             text_r = (outer_r + inner_r) / 2 + 2
             tx, ty = cx + text_r * math.cos(mid_rad), cy - text_r * math.sin(mid_rad)
             painter.setFont(QFont("Segoe UI", 8, QFont.Weight.Bold))
             painter.setPen(QColor(255, 255, 255) if is_hovered else QColor(140, 18, 76))
             painter.drawText(QRectF(tx - 24, ty - 10, 48, 20), Qt.AlignmentFlag.AlignCenter, name)
-
         gloss_grad = QLinearGradient(cx, cy - outer_r, cx, cy - 10)
         gloss_grad.setColorAt(0.0, QColor(255, 255, 255, 130))
         gloss_grad.setColorAt(1.0, QColor(255, 255, 255, 0))
@@ -767,7 +764,6 @@ angle = math.degrees(math.atan2(dy, dx))
             path.arcTo(outer_rect, start, span)
             path.arcTo(inner_rect, start + span, -span)
             path.closeSubpath()
-
             if is_hovered:
                 painter.setBrush(QColor(255, 64, 145, 200))
                 painter.setPen(QPen(QColor(255, 255, 255, 230), 1.5))
@@ -775,14 +771,12 @@ angle = math.degrees(math.atan2(dy, dx))
                 painter.setBrush(QColor(255, 255, 255, 80))
                 painter.setPen(QPen(QColor(255, 255, 255, 135), 0.9))
             painter.drawPath(path)
-
             mid_rad = math.radians(sec["start_angle"] + sec["span"] / 2)
             text_r = (outer_r + inner_r) / 2 + 2
             tx, ty = cx + text_r * math.cos(mid_rad), cy - text_r * math.sin(mid_rad)
             painter.setFont(QFont("Segoe UI", 8, QFont.Weight.Bold))
             painter.setPen(QColor(255, 255, 255) if is_hovered else QColor(140, 18, 76))
             painter.drawText(QRectF(tx - 24, ty - 10, 48, 20), Qt.AlignmentFlag.AlignCenter, name)
-
         gloss_grad = QLinearGradient(cx, cy - outer_r, cx, cy - 10)
         gloss_grad.setColorAt(0.0, QColor(255, 255, 255, 130))
         gloss_grad.setColorAt(1.0, QColor(255, 255, 255, 0))

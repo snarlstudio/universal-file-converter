@@ -668,8 +668,13 @@ class RadialConverterWheel(QWidget):
             self.signals.conversion_done.emit()
             return
 
-        for file_path in files:
-angle = math.degrees(math.atan2(dy, dx))
+    def get_sector_at_pos(self, pos: QPointF):
+        cx, cy = self.width() / 2, 168.0
+        dx, dy = pos.x() - cx, cy - pos.y()
+        dist = math.hypot(dx, dy)
+        if dist < 38 or dist > 138:
+            return None
+        angle = math.degrees(math.atan2(dy, dx))
         if angle < 0:
             angle += 360
         for sec in self.sectors:

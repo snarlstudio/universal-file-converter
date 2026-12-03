@@ -1,6 +1,7 @@
 name: Build SnarlFileStudio Windows EXE
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'v*'

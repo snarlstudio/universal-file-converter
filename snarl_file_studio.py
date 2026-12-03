@@ -25,7 +25,7 @@ from PyQt6.QtGui import (
 )
 
 APP_NAME = "SnarlFileStudio"
-APP_VERSION = "1.0.4"
+APP_VERSION = "1.0.7"
 GITHUB_REPO = "snarlstudio/universal-file-converter"
 API_LATEST_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 
